@@ -17,3 +17,12 @@
 - **Concepts explained:** Error state design for cached data; separating status from cached payload.
 - **TODO:** Write reducer tests covering FETCH_ERROR with and without existing weather.
 - **Skills used:** /review, /log-decision
+
+## 2026-12-10 — Custom hook boundary: when to extract logic into a hook
+
+- **Did:** Decided that logic deserves extraction into a custom hook when it is reusable, encapsulates its own side effects (e.g., syncing with localStorage or external APIs), and hides implementation details.
+- **Options considered:** Keep localStorage logic inline in component vs extract to `useLocalStorage` hook. Criteria: reusability across components, testability of persistence logic in isolation, separation of concerns (component stays clean).
+- **Decision & justification:** Extract `useLocalStorage` because it isolates JSON parse/stringify and error handling, keeps the component focused on UI, and allows unit-testing the persistence logic separately.
+- **Concepts explained:** Custom hook extraction criteria: reusability, side-effect encapsulation, testability, separation of concerns.
+- **TODO:** Implement `useLocalStorage` hook with lazy init, write effect, and functional updater; add tests.
+- **Skills used:** /log-decision
