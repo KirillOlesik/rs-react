@@ -24,8 +24,10 @@ export function useLocalStorage<T>(
 
   const setValue = useCallback((value: T | ((prev: T) => T)) => {
     setStoredValue((prev) => {
-      const nextValue = value instanceof Function ? value(prev) : value;
-      return nextValue;
+      if (typeof value === 'function') {
+        return (value as (prev: T) => T)(prev);
+      }
+      return value;
     });
   }, []);
 
