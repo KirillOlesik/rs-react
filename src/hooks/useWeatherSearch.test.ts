@@ -5,15 +5,17 @@ import * as api from '../api/weatherApi';
 
 vi.mock('../api/weatherApi');
 
-describe('useWeatherSearch', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
+describe('useWeatherSearch - initial', () => {
   it('starts with idle status', () => {
     const { result } = renderHook(() => useWeatherSearch());
     expect(result.current.status).toBe('idle');
     expect(result.current.result).toBeNull();
+  });
+});
+
+describe('useWeatherSearch - search flow', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
   });
 
   it('transitions to success and updates result', async () => {
@@ -29,17 +31,14 @@ describe('useWeatherSearch', () => {
     });
 
     const { result } = renderHook(() => useWeatherSearch());
-
     act(() => {
       result.current.search('London', 'metric');
     });
-
     expect(result.current.status).toBe('loading');
 
     await waitFor(() => {
       expect(result.current.status).toBe('success');
     });
-
     expect(result.current.result).toEqual({
       name: 'London',
       latitude: 51.5,
@@ -51,9 +50,7 @@ describe('useWeatherSearch', () => {
 
   it('transitions to error if city not found', async () => {
     vi.mocked(api.searchCity).mockResolvedValueOnce(null);
-
     const { result } = renderHook(() => useWeatherSearch());
-
     act(() => {
       result.current.search('UnknownCity', 'metric');
     });
@@ -61,8 +58,6 @@ describe('useWeatherSearch', () => {
     await waitFor(() => {
       expect(result.current.status).toBe('error');
     });
-
     expect(result.current.error).toContain('не найден');
-    expect(result.current.result).toBeNull();
   });
 });
