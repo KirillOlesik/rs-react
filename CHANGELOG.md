@@ -26,3 +26,12 @@
 - **Concepts explained:** Custom hook extraction criteria: reusability, side-effect encapsulation, testability, separation of concerns.
 - **TODO:** Implement `useLocalStorage` hook with lazy init, write effect, and functional updater; add tests.
 - **Skills used:** /log-decision
+
+## 2026-12-11 — Weather fetching architecture: API layer + search hook
+
+- **Did:** Split network requests into `src/api/weatherApi.ts` (pure fetch functions) and state logic into `src/hooks/useWeatherSearch.ts`. AbortController is stored in `useRef` for cancellation on unmount and repeated clicks.
+- **Options considered:** All logic inline in component vs split into API layer + custom hook. Criteria: separation of concerns, testability of fetch functions vs React state, abort handling without re-renders.
+- **Decision & justification:** Split into `weatherApi.ts` (pure functions, easily testable/mocked) and `useWeatherSearch` (React state only). `useRef` stores AbortController so cleanup in `useEffect` doesn't trigger re-renders, and repeated clicks cancel the previous request cleanly.
+- **Concepts explained:** Separation of Concerns (API layer vs hook layer); AbortController pattern with useRef; `signal.aborted` checks after `await`; swallowing `AbortError` in catch.
+- **TODO:** Implement `searchCity` and `fetchWeather` in `weatherApi.ts`; implement `search` in `useWeatherSearch` with AbortController + cleanup.
+- **Skills used:** /log-decision
