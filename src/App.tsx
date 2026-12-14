@@ -5,6 +5,7 @@ import { WeatherCard } from './components/WeatherCard';
 import { SavedLocations } from './components/SavedLocations';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ErrorTrigger } from './components/ErrorTrigger';
+import { buildSavedLocation } from './utils/buildSavedLocation';
 
 export function App() {
   const { status, result, error, search } = useWeatherSearch();
@@ -12,17 +13,9 @@ export function App() {
     useSavedLocations();
 
   const handleSave = () => {
-    if (!result) return;
-    addLocation({
-      id: crypto.randomUUID(),
-      name: result.name,
-      latitude: result.latitude,
-      longitude: result.longitude,
-      units: result.units,
-      weather: result.weather,
-      status: 'success',
-      error: undefined,
-    });
+    if (result) {
+      addLocation(buildSavedLocation(result));
+    }
   };
 
   return (
