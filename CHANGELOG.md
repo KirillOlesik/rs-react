@@ -62,3 +62,19 @@
 - **Concepts explained:** Error Boundary as the one allowed class component (hooks can't catch render errors); fallback UI and recovery via Retry; logging vs surfacing errors.
 - **TODO:** Implement `ErrorBoundary` and `ErrorTrigger` skeletons; review, then tests for the fallback and trigger.
 - **Skills used:** /log-decision
+
+## 2026-12-14 — Align search fetch with Feature 6 (useEffect-driven)
+
+- **Did:** Refactored `useWeatherSearch` so `search(city, units)` stores a request object in state; the actual `searchCity` + `fetchWeather` calls run inside `useEffect` keyed by that request with `AbortController` cleanup.
+- **Decision & justification:** Feature 6 requires both initial/search fetch and per-item refetch to run through `useEffect` with cleanup. Moving search fetch into an effect satisfies this literally and aborts stale responses on new searches/unmount.
+- **Concepts explained:** Triggering effects via state; aborting previous request when effect dependencies change; ignoring `AbortError`.
+- **TODO:** Run tests/coverage after adding remaining Feature 8 tests.
+- **Skills used:** /log-decision
+
+## 2026-12-14 — ErrorTrigger render-time throw mechanism
+
+- **Did:** `ErrorTrigger` uses `useState(false)`; `onClick` sets `shouldThrow=true`, and the component throws during render. `ErrorBoundary` in `App.tsx` wraps `<main>` (single boundary, Variant A).
+- **Decision & justification:** Error Boundaries do not catch errors thrown in event handlers; throwing on a state-driven render makes the demo trigger actually caught by the boundary. Single boundary inside `App` keeps RTL tests of `<App />` covered without outer duplication.
+- **Concepts explained:** Error Boundary catching render/lifecycle errors only; Retry via resetting `hasError`; `getDerivedStateFromError` vs `componentDidCatch`.
+- **TODO:** RTL tests for ErrorBoundary + ErrorTrigger.
+- **Skills used:** /review, /log-decision
