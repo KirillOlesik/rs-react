@@ -44,3 +44,21 @@
 - **Concepts explained:** Reducer initialization from persisted state; effect-driven persistence sync; hook-level encapsulation of dispatch + meta-logic; `crypto.randomUUID()` id generation; per-item refetch effect watching `status === 'loading'` with AbortController cleanup.
 - **TODO:** Implement `useSavedLocations`; wire `SavedLocations`/`SavedLocationItem`; per-item refetch effect (FETCH_START → fetch → FETCH_SUCCESS/FETCH_ERROR); component tests; update `App` with Save button.
 - **Skills used:** /options, /log-decision
+
+## 2026-12-14 — Extracting per-item refetch into useLocationRefetch hook
+
+- **Did:** Extracted the per-item `useEffect` fetch lifecycle from `SavedLocationItem` into a dedicated custom hook `useLocationRefetch`.
+- **Options considered:** Keep fetch `useEffect` inline in `SavedLocationItem` vs extract into a custom hook. Criteria: component size limit (`max-lines-per-function: 50` in Oxlint), separation of rendering vs side effects, testability of the refetch lifecycle.
+- **Decision & justification:** Extracted the effect into `useLocationRefetch`. The component was 68 lines (over the 50-line lint limit) because it mixed JSX rendering with async fetch/abort/error handling. The hook keeps `SavedLocationItem` focused on presentation and isolates the `AbortController` + status-driven refetch behavior.
+- **Concepts explained:** Custom hook boundary (when side-effect logic deserves extraction), separation between UI and effect logic, AbortController cleanup inside a reusable hook.
+- **TODO:** Add unit tests for `useSavedLocations`, `useLocationRefetch`, `SavedLocations`, `SavedLocationItem`, and update `App`/`WeatherCard` tests.
+- **Skills used:** /options, /log-decision
+
+## 2026-12-14 — Error Boundary implementation details (Feature 7)
+
+- **Did:** Chose Variant A: wrap the whole app (main UI) in `ErrorBoundary` inside `App.tsx`. Fallback: human-readable text without a stack trace + Retry button (reset `hasError: false`). Logging via `console.error` in `componentDidCatch`. Test button `ErrorTrigger` is rendered inside the boundary, throws only on click, and stays visible to the reviewer.
+- **Options considered:** Placement of the boundary (whole app in `App.tsx` vs a narrower subtree), what the fallback shows and how the user recovers (Retry), what is logged vs surfaced, and where the test-trigger button sits. Reading: `docs/README.md` → React Error Boundary.
+- **Decision & justification:** Chose Variant A — a global boundary protects against any child component crashing, and placing it inside `App` simplifies integration testing through RTL. Retry is safe because `ErrorTrigger` throws only in its click handler, not during render.
+- **Concepts explained:** Error Boundary as the one allowed class component (hooks can't catch render errors); fallback UI and recovery via Retry; logging vs surfacing errors.
+- **TODO:** Implement `ErrorBoundary` and `ErrorTrigger` skeletons; review, then tests for the fallback and trigger.
+- **Skills used:** /log-decision
