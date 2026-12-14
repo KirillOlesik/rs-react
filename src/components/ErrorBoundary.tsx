@@ -27,7 +27,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div role="alert">
+        <div role="alert" className="error-fallback glass-card">
           <h2>Something went wrong.</h2>
           <button type="button" onClick={this.handleRetry}>
             Retry

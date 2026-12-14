@@ -78,3 +78,29 @@
 - **Concepts explained:** Error Boundary catching render/lifecycle errors only; Retry via resetting `hasError`; `getDerivedStateFromError` vs `componentDidCatch`.
 - **TODO:** RTL tests for ErrorBoundary + ErrorTrigger.
 - **Skills used:** /review, /log-decision
+
+## 2026-12-14 — Test strategy (Feature 8)
+
+- **Did:** Defined a two-layer test strategy: user-visible behavior through RTL, plus isolated tests for the pure reducer and custom-hook contracts.
+- **Options considered:** Behavior tests (RTL by role/label, `userEvent`) vs implementation-detail tests; isolated unit tests for the reducer and hooks. Criteria: Feature 8 requires tests for components, the custom hook, and the reducer; tests should assert what the user sees; no real network in tests. Reading: `docs/README.md` → Vitest / RTL.
+- **Decision & justification:** Test user-visible behavior through RTL by roles and accessible labels (`getByRole`, `getByLabelText`, `getByText`) with `userEvent` clicks — loading/error/success states, Save/Refetch/Remove buttons, ErrorBoundary fallback and Retry. Isolatedly test the pure reducer (`locationsReducer.test.ts`) and custom-hook contracts via `renderHook` (`useLocalStorage`, `useWeatherSearch`, `useSavedLocations`, `useLocationRefetch`) because Feature 8 directly requires reducer and custom-hook tests. External calls are always mocked (`vi.stubGlobal('fetch')`, `vi.mock` for `weatherApi` and hooks) — no real network requests in tests.
+- **Concepts explained:** Behavior vs implementation detail in tests; `renderHook` for hook contracts; mocking the network boundary.
+- **TODO:** Verify coverage against the Feature 8 thresholds.
+- **Skills used:** /log-decision
+
+## 2026-12-14 — Coverage verification (Feature 8)
+
+- **Did:** Checked coverage against Feature 8 thresholds: Statements 94.55% (requirement >=80%), Branches 80.24% (>=50%), Functions 100% (>=50%), Lines 97.76% (>=50%).
+- **Options considered:** Coverage thresholds from `docs/TASK.md` Feature 8 (statements >=80%; branch/function/line >=50%) against the measured results.
+- **Decision & justification:** All Feature 8 thresholds are met with margin; the remaining uncovered branches (error fallbacks in `weatherApi`/`useWeatherSearch`, the reducer default case, early returns in `SearchBar`/`App`) do not affect passing the thresholds.
+- **Concepts explained:** Coverage thresholds as a submission gate; triaging uncovered branches by risk.
+- **TODO:** Deploy, push the branch, open PR into `functional-components` with the live link.
+- **Skills used:** /log-decision
+
+## 2026-12-14 — Visual design: Glassmorphic Atmospheric Sky
+
+- **Did:** Added `src/index.css` with a layered sky gradient background, glass cards (`backdrop-filter` with solid fallback), responsive layout, visible `focus-visible` states, and `prefers-reduced-motion` support. Applied only `className` changes in components; roles, `aria-label`, button texts, `<output>` and `role="alert"` unchanged to keep RTL tests intact.
+- **Decision & justification:** Chose the Glassmorphic Atmospheric concept because it fits the weather theme, requires no UI libraries, and is implemented with plain CSS. Decorative weather icons were considered and intentionally skipped to avoid scope creep before deployment.
+- **Concepts explained:** `backdrop-filter` with `@supports` fallback; accessibility focus states; reduced-motion media query; safe styling without breaking semantic queries.
+- **TODO:** Deploy and open PR into `functional-components`.
+- **Skills used:** /log-decision, /a11y-review, /composition-review

@@ -20,7 +20,7 @@ export function App() {
 
   return (
     <ErrorBoundary>
-      <main>
+      <main className="app-shell">
         <h1>Weather Dashboard</h1>
         <SearchBar onSearch={search} isLoading={status === 'loading'} />
         {status === 'loading' && <output>Loading...</output>}

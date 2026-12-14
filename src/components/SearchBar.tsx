@@ -18,29 +18,33 @@ export function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label htmlFor="city-input">City</label>
-      <input
-        id="city-input"
-        type="text"
-        value={city}
-        onChange={(e) => setCity(e.target.value)}
-        placeholder="Enter city name"
-        aria-label="City name"
-      />
+    <form onSubmit={handleSubmit} className="search-bar glass-card">
+      <div className="search-field search-field--city">
+        <label htmlFor="city-input">City</label>
+        <input
+          id="city-input"
+          type="text"
+          value={city}
+          onChange={(e) => setCity(e.target.value)}
+          placeholder="Enter city name"
+          aria-label="City name"
+        />
+      </div>
 
-      <label htmlFor="units-select">Units</label>
-      <select
-        id="units-select"
-        value={units}
-        onChange={(e) => setUnits(e.target.value as Units)}
-        aria-label="Units"
-      >
-        <option value="metric">Metric (°C)</option>
-        <option value="imperial">Imperial (°F)</option>
-      </select>
+      <div className="search-field search-field--units">
+        <label htmlFor="units-select">Units</label>
+        <select
+          id="units-select"
+          value={units}
+          onChange={(e) => setUnits(e.target.value as Units)}
+          aria-label="Units"
+        >
+          <option value="metric">Metric (°C)</option>
+          <option value="imperial">Imperial (°F)</option>
+        </select>
+      </div>
 
-      <button type="submit" disabled={isLoading || !city.trim()}>
+      <button type="submit" className="btn btn--primary" disabled={isLoading || !city.trim()}>
         Search
       </button>
     </form>

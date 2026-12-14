@@ -8,7 +8,7 @@ export function ErrorTrigger() {
   }
 
   return (
-    <button type="button" onClick={() => setShouldThrow(true)}>
+    <button type="button" className="debug-trigger" onClick={() => setShouldThrow(true)}>
       Test: trigger error
     </button>
   );

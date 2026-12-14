@@ -17,13 +17,18 @@ export function SavedLocations({
   onFetchError,
 }: SavedLocationsProps) {
   if (locations.length === 0) {
-    return <p>No saved locations yet. Search and save a city.</p>;
+    return (
+      <section className="saved-panel glass-card" aria-label="Saved locations">
+        <h2>Saved locations</h2>
+        <p>No saved locations yet. Search and save a city.</p>
+      </section>
+    );
   }
 
   return (
-    <section aria-label="Saved locations">
+    <section className="saved-panel glass-card" aria-label="Saved locations">
       <h2>Saved locations</h2>
-      <ul>
+      <ul className="saved-list">
         {locations.map((loc) => (
           <SavedLocationItem
             key={loc.id}

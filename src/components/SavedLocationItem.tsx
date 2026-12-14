@@ -21,7 +21,7 @@ export function SavedLocationItem({
   useLocationRefetch(location, onFetchSuccess, onFetchError);
 
   return (
-    <li>
+    <li className="saved-item">
       <h3>{location.name}</h3>
 
       {location.status === 'loading' && <output>Updating...</output>}
