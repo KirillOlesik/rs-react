@@ -35,3 +35,12 @@
 - **Concepts explained:** Separation of Concerns (API layer vs hook layer); AbortController pattern with useRef; `signal.aborted` checks after `await`; swallowing `AbortError` in catch.
 - **TODO:** Implement `searchCity` and `fetchWeather` in `weatherApi.ts`; implement `search` in `useWeatherSearch` with AbortController + cleanup.
 - **Skills used:** /log-decision
+
+## 2026-12-14 — Saved locations hook: useSavedLocations + reducer/storage sync
+
+- **Did:** Extracted the `useReducer` + `useLocalStorage` binding, dispatch wrappers, and per-item refetch coordination into a custom `useSavedLocations` hook. Sync pattern: `useLocalStorage` provides initial persisted state to `useReducer`; a `useEffect` writes reducer state back to storage on every change.
+- **Options considered:** (A) Keep reducer + storage inline in `App` vs (B) extract `useSavedLocations` hook; sync via direct `localStorage` in components vs two-way sync through `useLocalStorage` + effect. Criteria: `App` responsibility size, isolated testability via `renderHook`, refetch effect ownership, Feature 5 compliance (custom hook required, no direct `localStorage` in components).
+- **Decision & justification:** Chose a dedicated `useSavedLocations` hook because the reducer + storage binding is reusable and side-effectful; extracting it unloads `App` and lets state be tested in isolation via `renderHook`. For sync, chose the `useLocalStorage` + `useReducer` two-way pattern with effect-based write-back — no direct `localStorage` calls in components, satisfying Feature 5.
+- **Concepts explained:** Reducer initialization from persisted state; effect-driven persistence sync; hook-level encapsulation of dispatch + meta-logic; `crypto.randomUUID()` id generation; per-item refetch effect watching `status === 'loading'` with AbortController cleanup.
+- **TODO:** Implement `useSavedLocations`; wire `SavedLocations`/`SavedLocationItem`; per-item refetch effect (FETCH_START → fetch → FETCH_SUCCESS/FETCH_ERROR); component tests; update `App` with Save button.
+- **Skills used:** /options, /log-decision
