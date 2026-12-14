@@ -1,20 +1,40 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { useWeatherSearch } from './hooks/useWeatherSearch';
+import { useSavedLocations } from './hooks/useSavedLocations';
+import { SearchBar } from './components/SearchBar';
+import { WeatherCard } from './components/WeatherCard';
+import { SavedLocations } from './components/SavedLocations';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { ErrorTrigger } from './components/ErrorTrigger';
+import { buildSavedLocation } from './utils/buildSavedLocation';
+
 export function App() {
+  const { status, result, error, search } = useWeatherSearch();
+  const { locations, addLocation, removeLocation, refetchLocation, refetchSuccess, refetchError } =
+    useSavedLocations();
+
+  const handleSave = () => {
+    if (result) {
+      addLocation(buildSavedLocation(result));
+    }
+  };
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <ErrorBoundary>
+      <main className="app-shell">
+        <h1>Weather Dashboard</h1>
+        <SearchBar onSearch={search} isLoading={status === 'loading'} />
+        {status === 'loading' && <output>Loading...</output>}
+        {status === 'error' && <p role="alert">{error}</p>}
+        {status === 'success' && result && <WeatherCard data={result} onSave={handleSave} />}
+        <SavedLocations
+          locations={locations}
+          onRemove={removeLocation}
+          onRefetch={refetchLocation}
+          onFetchSuccess={refetchSuccess}
+          onFetchError={refetchError}
+        />
+        <ErrorTrigger />
+      </main>
+    </ErrorBoundary>
   );
 }

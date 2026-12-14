@@ -14,11 +14,12 @@
  */
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { App } from './App.tsx';
+import { App } from './App';
+import './index.css';
 
-const rootElement = document.querySelector('#root');
+const rootElement = document.querySelector<HTMLDivElement>('#root');
 if (!rootElement) {
-  throw new Error('Root element #root was not found in index.html');
+  throw new Error('Root element #root not found');
 }
 
 createRoot(rootElement).render(
