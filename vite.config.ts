@@ -33,8 +33,8 @@ export default defineConfig({
       // Enforce the task's coverage bar (see TASK.md — statements >= 80%).
       thresholds: {
         statements: 80,
-        branches: 50,
-        functions: 50,
+        branches: 70,
+        functions: 80,
         lines: 80,
       },
       exclude: ['src/main.tsx', 'src/vite-env.d.ts', '**/*.config.*', '**/*.test.{ts,tsx}'],
