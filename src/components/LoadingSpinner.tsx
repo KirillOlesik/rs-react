@@ -1,3 +1,3 @@
 export function LoadingSpinner() {
-  return <div>Loading…</div>;
+  return <output aria-label="Загрузка">Загрузка…</output>;
 }

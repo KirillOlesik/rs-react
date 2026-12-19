@@ -1,3 +1,7 @@
-export function ErrorMessage() {
-  return <div>Error stub</div>;
+export function ErrorMessage({ message }: { message: string }) {
+  return (
+    <div role="alert" aria-live="polite">
+      Ошибка: {message}
+    </div>
+  );
 }

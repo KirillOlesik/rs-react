@@ -41,7 +41,7 @@
 - **Did:** Recorded plan corrections for Features 1-9 implementation.
 - **Options considered:** Various routing/structure options from DP1-DP4.
 - **Decision & justification:** Applied corrections: CharacterDetail as child route of CharactersPage via Outlet; single BrowserRouter in main.tsx/App.tsx with AppRoutes export; Rick & Morty API 404 treated as empty result; pagination renders only after successful load; close detail navigates to '/' preserving page/search; search resets page to 1; husky pre-commit hook; coverage thresholds statements/lines/functions 80, branches 70-80; final steps include deploy with SPA fallback.
-- **Concepts explained:** Outlet nesting for master-detail, URL as source of truth, AbortController cleanup, 404 API response as empty result vs network error.
+- **Concepts explained:** Outlet nesting for master-detail; URL as source of truth; AbortController cleanup in effects; 404 API response as empty result vs network error.
 - **TODO:** Install react-router-dom@7, scaffold files, implement Features 1-9, deploy, final CHANGELOG entry.
 - **Skills used:** /log-decision
 
@@ -53,3 +53,12 @@
 - **Concepts explained:** Outlet nesting for master-detail; URL as source of truth; AbortController cleanup in effects; coverage thresholds statements/lines/functions 80, branches 70.
 - **TODO:** Implement Features 3-5 (list, pagination, search, detail), unit tests, E2E specs, deploy with SPA fallback.
 - **Skills used:** /log-decision
+
+## 2026-12-19 — Features 3-5: list, pagination, search, detail (implementation)
+
+- **Did:** Implemented CharactersPage (URL source of truth: page/search from useSearchParams), SearchInput (controlled, resets page=1 on change), CharacterList/CharacterCard (links to /character/:id preserving page/search), CharacterDetail (useParams + useCharacter, loading spinner, not-found state, close button navigates to '/' preserving search), AboutPage (author + RS School React link), NotFoundPage (message + link to '/'). API: getCharacters treats Rick & Morty 404 as empty result, getCharacter returns null for 404. Hooks ignore AbortError. Page clamped to valid range.
+- **Options considered:** N/A — implementing per DP1-DP4 decisions and plan corrections.
+- **Decision & justification:** N/A — implementation phase, decisions already logged in DP1-DP4.
+- **Concepts explained:** N/A — implementation.
+- **Skills used:** /routing-review, /composition-review, /hooks-review (findings only, applied during implementation)
+- **TODO:** Unit tests (Feature 8), E2E specs (Feature 9), deploy with SPA fallback, final CHANGELOG entry.
