@@ -23,6 +23,6 @@ export async function getCharacters(
   return data;
 }
 
-export async function getCharacter(id: number, init?: RequestInit): Promise<Character | null> {
+export function getCharacter(id: number, init?: RequestInit): Promise<Character | null> {
   return fetchJson<Character>(`${BASE_URL}/character/${id}`, init);
 }

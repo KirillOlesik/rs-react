@@ -47,7 +47,7 @@ export async function fetchJson<T>(
   } catch (err) {
     if (isAbortError(err)) {
       if (isTimeout) {
-        throw new Error('Превышено время ожидания запроса');
+        throw new Error('Превышено время ожидания запроса', { cause: err });
       }
       throw err;
     }
