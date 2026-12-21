@@ -62,3 +62,21 @@
 - **Concepts explained:** N/A — implementation.
 - **Skills used:** /routing-review, /composition-review, /hooks-review (findings only, applied during implementation)
 - **TODO:** Unit tests (Feature 8), E2E specs (Feature 9), deploy with SPA fallback, final CHANGELOG entry.
+
+## 2026-12-20 — Feature 8: Unit tests (Vitest + RTL)
+
+- **Did:** Added Vitest + RTL unit tests covering routing, pagination, search, detail view. Network mocked in `src/**/test/*.{ts,tsx}` (7 test files, 24 tests).
+- **Options considered:** N/A — implementing per DP1-DP4 decisions.
+- **Decision & justification:** N/A — implementation phase, decisions already logged in DP1-DP4.
+- **Concepts explained:** MemoryRouter with initialEntries for route isolation, API mocking in unit tests, coverage thresholds.
+- **Skills used:** /test-ideas (findings only)
+- **TODO:** E2E specs (Feature 9), deploy with SPA fallback.
+
+## 2026-12-20 — Feature 9: End-to-end tests (Playwright)
+
+- **Did:** Added Playwright E2E specs in `e2e/` (catalog.spec.ts, detail.spec.ts, routing.spec.ts + helpers/catalog.ts). 10 tests covering pagination + URL sync, search + page reset, open/close detail preserving context, direct visit/reload on detail URL (SPA fallback), back/forward, empty search results, API error via `page.route` abort, 404 page, About page via nav link. Role-based locators only. Runs against `pnpm build && pnpm preview` on port 4173.
+- **Options considered:** N/A — implementing per DP4 decision (extended scope, hybrid structure).
+- **Decision & justification:** N/A — implementation phase, decisions already logged in DP4.
+- **Concepts explained:** Playwright webServer + preview, web-first assertions, page.route fixtures for API determinism.
+- **Skills used:** /e2e-review (findings only), /test-ideas (findings only)
+- **TODO:** Deploy with SPA fallback /* -> /index.html, final CHANGELOG entry, PR to branch routing.
