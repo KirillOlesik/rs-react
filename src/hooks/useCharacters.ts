@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { getCharacters } from '../api/characters';
 import type { CharacterListResponse } from '../types/character';
 
@@ -18,7 +18,8 @@ type CharactersState = {
 };
 
 export function useCharacters(page: number, search?: string) {
-  const requestKey = `${page}|${search ?? ''}`;
+  const [attempt, setAttempt] = useState(0);
+  const requestKey = `${page}|${search ?? ''}|${attempt}`;
   const [state, setState] = useState<CharactersState | null>(null);
 
   useEffect(() => {
@@ -42,10 +43,12 @@ export function useCharacters(page: number, search?: string) {
     return () => controller.abort();
   }, [page, search, requestKey]);
 
+  const retry = useCallback(() => setAttempt((a) => a + 1), []);
+
   const current = state !== null && state.key === requestKey ? state : null;
   const loading = current === null;
   const data = current?.data ?? null;
   const error = current?.error ?? null;
 
-  return { data, loading, error };
+  return { data, loading, error, retry };
 }

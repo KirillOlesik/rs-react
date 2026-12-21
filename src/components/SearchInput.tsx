@@ -4,16 +4,15 @@ export function SearchInput() {
   const [searchParams, setSearchParams] = useSearchParams();
   const search = searchParams.get('search') ?? '';
 
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const nextSearch = event.target.value.trim();
-    const params = new URLSearchParams(searchParams);
-    params.set('page', '1');
-    if (nextSearch) {
-      params.set('search', nextSearch);
-    } else {
-      params.delete('search');
-    }
-    setSearchParams(params);
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (value) next.set('search', value);
+      else next.delete('search');
+      next.set('page', '1');
+      return next;
+    });
   };
 
   return (
@@ -22,9 +21,9 @@ export function SearchInput() {
       <input
         id="character-search"
         type="search"
+        placeholder="Имя персонажа"
         value={search}
         onChange={handleChange}
-        placeholder="Имя персонажа"
       />
     </div>
   );

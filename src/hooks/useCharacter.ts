@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { getCharacter } from '../api/characters';
 import type { Character } from '../types/character';
 
@@ -18,15 +18,16 @@ type CharacterState = {
 };
 
 export function useCharacter(id: number | undefined) {
+  const [attempt, setAttempt] = useState(0);
   const validId = id !== undefined && Number.isInteger(id) && id >= 1;
-  const requestKey = validId ? String(id) : 'invalid';
+  const requestKey = validId ? `${id}|${attempt}` : 'invalid';
   const [state, setState] = useState<CharacterState | null>(null);
 
   useEffect(() => {
     if (!validId || id === undefined) return;
 
     const controller = new AbortController();
-    const key = String(id);
+    const key = `${id}|${attempt}`;
 
     getCharacter(id, { signal: controller.signal })
       .then((result) => {
@@ -43,10 +44,12 @@ export function useCharacter(id: number | undefined) {
       });
 
     return () => controller.abort();
-  }, [validId, id]);
+  }, [validId, id, attempt]);
+
+  const retry = useCallback(() => setAttempt((a) => a + 1), []);
 
   if (!validId) {
-    return { data: null, loading: false, error: null };
+    return { data: null, loading: false, error: null, retry };
   }
 
   const current = state !== null && state.key === requestKey ? state : null;
@@ -54,5 +57,5 @@ export function useCharacter(id: number | undefined) {
   const data = current?.data ?? null;
   const error = current?.error ?? null;
 
-  return { data, loading, error };
+  return { data, loading, error, retry };
 }

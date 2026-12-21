@@ -80,3 +80,12 @@
 - **Concepts explained:** Playwright webServer + preview, web-first assertions, page.route fixtures for API determinism.
 - **Skills used:** /e2e-review (findings only), /test-ideas (findings only)
 - **TODO:** Deploy with SPA fallback /* -> /index.html, final CHANGELOG entry, PR to branch routing.
+
+## 2026-12-21 — Final fixes: useEffect early return, ErrorMessage retry, styles, About
+
+- **Did:** Human-applied fixes: removed dead JSX block in CharactersPage, restored early returns at loading/error states, wired onRetry prop to ErrorMessage, refined component styles, verified About page (author info + RS School React course link).
+- **Options considered:** N/A — human-applied fixes per plan corrections and DP1-DP4 decisions.
+- **Decision & justification:** N/A — final polish phase, decisions already logged in DP1-DP4.
+- **Concepts explained:** N/A — final polish.
+- **Skills used:** /review (findings only)
+- **TODO:** Deploy with SPA fallback /* -> /index.html, live link in PR description, PR to branch routing (not main).

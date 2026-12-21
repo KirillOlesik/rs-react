@@ -6,15 +6,15 @@ const NAV_LINKS = [
 ];
 
 export function Layout() {
-  const links = NAV_LINKS.map((link) => (
-    <NavLink key={link.to} to={link.to} end={link.end}>
-      {link.label}
-    </NavLink>
-  ));
-
   return (
     <>
-      <nav>{links}</nav>
+      <nav className="main-nav">
+        {NAV_LINKS.map((link) => (
+          <NavLink key={link.to} to={link.to} end={link.end}>
+            {link.label}
+          </NavLink>
+        ))}
+      </nav>
       <Outlet />
     </>
   );

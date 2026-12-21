@@ -42,8 +42,12 @@ describe('CharacterDetail (master-detail via Outlet)', () => {
       name: 'Jerry Smith',
       status: 'Alive',
       species: 'Human',
+      gender: 'Male',
+      origin: { name: 'Earth (C-137)' },
+      location: { name: 'Citadel of Ricks' },
+      episode: ['https://rickandmortyapi.com/api/episode/1'],
       image: 'https://example.com/jerry.jpg',
-    } as never);
+    });
 
     renderAt('/character/5?page=2&search=rick');
 

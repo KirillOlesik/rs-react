@@ -14,7 +14,12 @@ describe('useCharacter', () => {
 
   it('does not call API for invalid ids', () => {
     const { result } = renderHook(() => useCharacter(Number.NaN));
-    expect(result.current).toEqual({ data: null, loading: false, error: null });
+    expect(result.current).toMatchObject({
+      data: null,
+      loading: false,
+      error: null,
+    });
+    expect(typeof result.current.retry).toBe('function');
     expect(mockedGetCharacter).not.toHaveBeenCalled();
   });
 

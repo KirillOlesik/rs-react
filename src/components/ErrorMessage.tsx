@@ -1,7 +1,19 @@
-export function ErrorMessage({ message }: { message: string }) {
+type Props = {
+  message: string;
+  onRetry?: () => void;
+};
+
+export function ErrorMessage({ message, onRetry }: Props) {
   return (
-    <div role="alert" aria-live="polite">
-      Ошибка: {message}
+    <div className="error-box">
+      <div role="alert" aria-live="polite" className="error-box__text">
+        Ошибка: {message}
+      </div>
+      {onRetry && (
+        <button type="button" onClick={onRetry}>
+          Повторить
+        </button>
+      )}
     </div>
   );
 }
