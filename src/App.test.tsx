@@ -1,11 +1,27 @@
 import { render, screen } from '@testing-library/react';
-import { App } from './App';
+import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, it, vi } from 'vitest';
+import { AppRoutes } from './routes';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
+vi.mock('./api/characters', () => ({
+  getCharacters: vi.fn().mockResolvedValue({
+    info: { count: 0, pages: 0, next: null, prev: null },
+    results: [],
+  }),
+  getCharacter: vi.fn().mockResolvedValue(null),
+}));
+
 describe('App', () => {
-  it('renders the starting heading', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
+  it('renders catalog page with navigation and search', async () => {
+    render(
+      <MemoryRouter>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('link', { name: 'Characters' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'About' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Поиск персонажей')).toBeInTheDocument();
+    expect(await screen.findByText('Ничего не найдено')).toBeInTheDocument();
   });
 });
