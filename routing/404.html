@@ -16,6 +16,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/rs-react/routing/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Character Catalog — RS React Task 2</title>
     <script type="module" crossorigin src="/rs-react/routing/assets/index-C4YR3-3v.js"></script>
@@ -28,7 +29,7 @@
         var redirect = sessionStorage.redirect;
         delete sessionStorage.redirect;
         if (redirect) {
-          history.replaceState(null, '', redirect);
+          history.replaceState(null, "", redirect);
         }
       })();
     </script>
