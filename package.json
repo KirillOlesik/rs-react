@@ -20,9 +20,9 @@
     "instructions:sync": "node scripts/sync-instructions.mjs",
     "prepare": "husky",
     "preinstall": "npx only-allow pnpm",
-    "build:pages": "vite build --base=/rs-react/ && node scripts/copy-404.mjs",
+    "build:pages": "vite build --base=/rs-react/routing/ && node scripts/prepare-deploy.mjs",
     "predeploy": "pnpm build:pages",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d deploy --dotfiles"
   },
   "dependencies": {
     "react": "^19.3.0",
