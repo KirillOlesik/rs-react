@@ -17,3 +17,12 @@
 - **Concepts explained:** Zustand `create`, devtools middleware, store initial shape.
 - **TODO:** none.
 - **Skills used:** /log-decision
+
+## 2026-12-27 — Feature 3: Products + cart in the store (decisions b, c, e)
+
+- **Did:** Logged three previously unrecorded decisions for Feature 3: product source, navigation, store shape/Context-vs-store split. No code or config changes this step.
+- **Options considered:** b) FakeStore API vs local `src/data/products.json`. c) react-router-dom vs no router (tabs/sections) vs TanStack Router. e) Context vs store for theme vs cart; cart item shape (id+quantity vs product copy); derived vs stored values; selective subscription via `subscribeWithSelector`.
+- **Decision & justification:** b) Local `src/data/products.json` — deterministic unit/E2E tests without network flakiness; Task 3 focus is state management, not networking. c) react-router-dom with `BrowserRouter` `basename={import.meta.env.BASE_URL}`, routes `/` (products) and `/cart` (cart); install/config lands in Feature 4 to keep the "cart persists across navigation" E2E honest. e) Products + cart in Zustand store (frequent changes, selective subscriptions); theme in React Context (ThemeProvider + useTheme) — Context has no selective subscription, so every consumer re-renders on any value change; theme changes rarely → Context fits; cart changes frequently → store with selectors fits. Store shape: `products: Product[]` (sync load from local json, no loading status), `cart: Record<number, CartItem>` where `CartItem = { product: Product; quantity: number }`; actions `addItem(product)`, `removeItem(productId)`, `setQuantity(productId, quantity)`, `clearCart()`; selectors `selectCartCount` (sum of quantity), `selectCartTotal` (sum of price*quantity), `selectCartItems` (CartItem[]). Add `subscribeWithSelector` middleware to demonstrate selective subscription. Same rationale feeds README for Feature 6.
+- **Concepts explained:** selective subscription, Context re-render behavior, derived vs stored state.
+- **TODO:** implement store slice, products.json, routing setup (Feature 4), theme context (Feature 5), rationale in README (Feature 6).
+- **Skills used:** /log-decision

@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "title": "Wireless Headphones",
+    "price": 79.99,
+    "image": "https://picsum.photos/seed/headphones/300/300",
+    "description": "Over-ear wireless headphones with 30h battery life."
+  },
+  {
+    "id": 2,
+    "title": "Mechanical Keyboard",
+    "price": 129.5,
+    "image": "https://picsum.photos/seed/keyboard/300/300",
+    "description": "Compact mechanical keyboard with hot-swappable switches."
+  },
+  {
+    "id": 3,
+    "title": "Gaming Mouse",
+    "price": 59,
+    "image": "https://picsum.photos/seed/mouse/300/300",
+    "description": "Ergonomic gaming mouse with 16000 DPI sensor."
+  },
+  {
+    "id": 4,
+    "title": "USB-C Hub",
+    "price": 34.99,
+    "image": "https://picsum.photos/seed/hub/300/300",
+    "description": "7-in-1 USB-C hub with HDMI, SD and PD charging."
+  },
+  {
+    "id": 5,
+    "title": "Smart Watch",
+    "price": 199,
+    "image": "https://picsum.photos/seed/watch/300/300",
+    "description": "Fitness smartwatch with heart-rate monitor."
+  },
+  {
+    "id": 6,
+    "title": "Portable SSD 1TB",
+    "price": 119,
+    "image": "https://picsum.photos/seed/ssd/300/300",
+    "description": "Fast portable SSD, USB 3.2 Gen 2."
+  },
+  {
+    "id": 7,
+    "title": "Desk Lamp",
+    "price": 39.99,
+    "image": "https://picsum.photos/seed/lamp/300/300",
+    "description": "LED desk lamp with adjustable color temperature."
+  },
+  {
+    "id": 8,
+    "title": "Backpack",
+    "price": 69,
+    "image": "https://picsum.photos/seed/backpack/300/300",
+    "description": "Water-resistant laptop backpack, fits up to 16 inches."
+  }
+]
