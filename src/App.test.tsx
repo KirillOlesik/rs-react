@@ -29,4 +29,17 @@ describe('App navigation', () => {
     await user.click(screen.getByRole('link', { name: /cart page/iu }));
     expect(screen.getByRole('button', { name: /1 item/iu })).toBeInTheDocument();
   });
+  it('opens and closes cart flyout from CartSummary', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const dialog = screen.getByTestId('cart-flyout');
+
+    expect(dialog.hasAttribute('open')).toBe(false);
+
+    await user.click(screen.getByRole('button', { name: /cart, 0 items/iu }));
+    expect(dialog.hasAttribute('open')).toBe(true);
+
+    await user.click(screen.getByRole('button', { name: /close cart/iu }));
+    expect(dialog.hasAttribute('open')).toBe(false);
+  });
 });

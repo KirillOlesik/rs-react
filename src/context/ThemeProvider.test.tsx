@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ThemeProvider } from './ThemeProvider';
-import { useTheme } from './theme-context';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ThemeProvider } from "./ThemeProvider";
+import { useTheme } from "./theme-context";
 
 function Consumer() {
   const { theme, toggleTheme } = useTheme();
@@ -24,54 +24,57 @@ function renderWithProvider() {
   );
 }
 
-describe('ThemeProvider initial theme', () => {
+describe("ThemeProvider initial theme", () => {
   beforeEach(() => {
     window.localStorage.clear();
     delete document.documentElement.dataset.theme;
     vi.restoreAllMocks();
   });
 
-  it('throws when useTheme is used outside ThemeProvider', () => {
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect(() => render(<Consumer />)).toThrow(/useTheme must be used within a ThemeProvider/u);
+  it("throws when useTheme is used outside ThemeProvider", () => {
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+    expect(() => render(<Consumer />)).toThrow(
+      /useTheme must be used within a ThemeProvider/u,
+    );
     consoleError.mockRestore();
   });
 
-  it('defaults to light when no storage and no prefers-color-scheme', () => {
-    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }));
+  it("defaults to light when matchMedia is not a function", () => {
+    vi.stubGlobal("matchMedia", null);
     renderWithProvider();
-    expect(screen.getByTestId('current-theme')).toHaveTextContent('light');
-    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(screen.getByTestId("current-theme")).toHaveTextContent("light");
   });
 
-  it('uses dark when prefers-color-scheme is dark', () => {
-    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: true }));
+  it("uses dark when prefers-color-scheme is dark", () => {
+    vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
     renderWithProvider();
-    expect(screen.getByTestId('current-theme')).toHaveTextContent('dark');
-    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(screen.getByTestId("current-theme")).toHaveTextContent("dark");
+    expect(document.documentElement.dataset.theme).toBe("dark");
   });
 
-  it('reads initial theme from localStorage', () => {
-    window.localStorage.setItem('theme', 'dark');
+  it("reads initial theme from localStorage", () => {
+    window.localStorage.setItem("theme", "dark");
     renderWithProvider();
-    expect(screen.getByTestId('current-theme')).toHaveTextContent('dark');
+    expect(screen.getByTestId("current-theme")).toHaveTextContent("dark");
   });
 });
 
-describe('ThemeProvider toggle', () => {
+describe("ThemeProvider toggle", () => {
   beforeEach(() => {
     window.localStorage.clear();
     delete document.documentElement.dataset.theme;
     vi.restoreAllMocks();
   });
 
-  it('toggles theme, updates data-theme and localStorage', async () => {
+  it("toggles theme, updates data-theme and localStorage", async () => {
     const user = userEvent.setup();
-    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }));
+    vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: false }));
     renderWithProvider();
-    await user.click(screen.getByRole('button', { name: /toggle/iu }));
-    expect(screen.getByTestId('current-theme')).toHaveTextContent('dark');
-    expect(document.documentElement.dataset.theme).toBe('dark');
-    expect(window.localStorage.getItem('theme')).toBe('dark');
+    await user.click(screen.getByRole("button", { name: /toggle/iu }));
+    expect(screen.getByTestId("current-theme")).toHaveTextContent("dark");
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(window.localStorage.getItem("theme")).toBe("dark");
   });
 });

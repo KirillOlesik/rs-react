@@ -12,8 +12,12 @@ export function CartFlyout({ open, onClose }: CartFlyoutProps) {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.show();
-    if (!open && dialog.open) dialog.close();
+    if (typeof dialog.show !== 'function') return;
+    if (open) {
+      if (!dialog.hasAttribute('open')) dialog.show();
+    } else if (dialog.hasAttribute('open')) {
+      dialog.close();
+    }
   }, [open]);
 
   useEffect(() => {
