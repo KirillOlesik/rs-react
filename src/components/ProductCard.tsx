@@ -7,13 +7,20 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const addItem = useAppStore((state) => state.addItem);
+  const imageSrc = `${import.meta.env.BASE_URL}${product.image}`;
+
   return (
     <article className="product-card" data-testid={`product-${product.id}`}>
-      <img src={product.image} alt={product.title} width={160} height={160} />
+      <img src={imageSrc} alt={product.title} loading="lazy" />
       <h3>{product.title}</h3>
       <p className="price">${product.price.toFixed(2)}</p>
-      <button type="button" onClick={() => addItem(product)}>
-        Add to cart
+      <button
+        type="button"
+        className="btn-primary"
+        aria-label="Add to cart"
+        onClick={() => addItem(product)}
+      >
+        + ADD
       </button>
     </article>
   );

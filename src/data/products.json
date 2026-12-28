@@ -3,56 +3,98 @@
     "id": 1,
     "title": "Wireless Headphones",
     "price": 79.99,
-    "image": "https://picsum.photos/seed/headphones/300/300",
+    "image": "products/Wireless Headphones.webp",
     "description": "Over-ear wireless headphones with 30h battery life."
   },
   {
     "id": 2,
     "title": "Mechanical Keyboard",
     "price": 129.5,
-    "image": "https://picsum.photos/seed/keyboard/300/300",
+    "image": "products/Mechanical Keyboard.webp",
     "description": "Compact mechanical keyboard with hot-swappable switches."
   },
   {
     "id": 3,
     "title": "Gaming Mouse",
     "price": 59,
-    "image": "https://picsum.photos/seed/mouse/300/300",
+    "image": "products/Gaming Mouse.webp",
     "description": "Ergonomic gaming mouse with 16000 DPI sensor."
   },
   {
     "id": 4,
     "title": "USB-C Hub",
     "price": 34.99,
-    "image": "https://picsum.photos/seed/hub/300/300",
+    "image": "products/USB-C Hub.webp",
     "description": "7-in-1 USB-C hub with HDMI, SD and PD charging."
   },
   {
     "id": 5,
     "title": "Smart Watch",
     "price": 199,
-    "image": "https://picsum.photos/seed/watch/300/300",
+    "image": "products/Smart Watch.webp",
     "description": "Fitness smartwatch with heart-rate monitor."
   },
   {
     "id": 6,
     "title": "Portable SSD 1TB",
     "price": 119,
-    "image": "https://picsum.photos/seed/ssd/300/300",
+    "image": "products/Portable SSD 1TB.jpg",
     "description": "Fast portable SSD, USB 3.2 Gen 2."
   },
   {
     "id": 7,
     "title": "Desk Lamp",
     "price": 39.99,
-    "image": "https://picsum.photos/seed/lamp/300/300",
+    "image": "products/Desk Lamp.webp",
     "description": "LED desk lamp with adjustable color temperature."
   },
   {
     "id": 8,
     "title": "Backpack",
     "price": 69,
-    "image": "https://picsum.photos/seed/backpack/300/300",
+    "image": "products/Backpack.webp",
     "description": "Water-resistant laptop backpack, fits up to 16 inches."
+  },
+  {
+    "id": 9,
+    "title": "Bluetooth Speaker",
+    "price": 49.99,
+    "image": "products/Bluetooth Speaker.webp",
+    "description": "Portable speaker with deep bass and 12h playtime."
+  },
+  {
+    "id": 10,
+    "title": "Webcam 1080p",
+    "price": 44.5,
+    "image": "products/Webcam 1080p.jpg",
+    "description": "Full HD webcam with autofocus and built-in mic."
+  },
+  {
+    "id": 11,
+    "title": "Microphone USB",
+    "price": 89,
+    "image": "products/Microphone USB.webp",
+    "description": "Cardioid USB microphone for streaming and calls."
+  },
+  {
+    "id": 12,
+    "title": "Monitor Stand",
+    "price": 29.99,
+    "image": "products/Monitor Stand.webp",
+    "description": "Adjustable aluminum stand for monitors up to 27\"."
+  },
+  {
+    "id": 13,
+    "title": "Power Bank 20000mAh",
+    "price": 39.99,
+    "image": "products/Power Bank 20000mAh.webp",
+    "description": "High-capacity power bank with 22.5W fast charge."
+  },
+  {
+    "id": 14,
+    "title": "Wireless Charger",
+    "price": 24.99,
+    "image": "products/Wireless Charger.webp",
+    "description": "Qi wireless charging pad, 15W fast charge."
   }
 ]

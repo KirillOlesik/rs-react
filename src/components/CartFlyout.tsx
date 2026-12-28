@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { CartItemsList } from './CartItemsList';
 
 interface CartFlyoutProps {
@@ -7,19 +7,6 @@ interface CartFlyoutProps {
 }
 
 export function CartFlyout({ open, onClose }: CartFlyoutProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (typeof dialog.show !== 'function') return;
-    if (open) {
-      if (!dialog.hasAttribute('open')) dialog.show();
-    } else if (dialog.hasAttribute('open')) {
-      dialog.close();
-    }
-  }, [open]);
-
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -30,19 +17,18 @@ export function CartFlyout({ open, onClose }: CartFlyoutProps) {
   }, [open, onClose]);
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-label="Cart flyout"
-      className="cart-flyout"
-      data-testid="cart-flyout"
-    >
-      <div className="cart-flyout-header">
-        <h2>Your cart</h2>
-        <button type="button" onClick={onClose} aria-label="Close cart">
-          ×
-        </button>
-      </div>
-      <CartItemsList />
+    <dialog open={open} aria-label="Cart flyout" className="cart-flyout" data-testid="cart-flyout">
+      {open && (
+        <>
+          <div className="cart-flyout-header">
+            <h2>[ CART ]</h2>
+            <button type="button" onClick={onClose} aria-label="Close cart">
+              x
+            </button>
+          </div>
+          <CartItemsList />
+        </>
+      )}
     </dialog>
   );
 }

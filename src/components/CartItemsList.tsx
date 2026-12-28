@@ -11,13 +11,13 @@ function CartItemRow({ item }: { item: CartItem }) {
     <li data-testid={`cart-item-${product.id}`}>
       <span>{product.title}</span>
       <span>${product.price.toFixed(2)}</span>
-      <div>
+      <div className="qty-controls">
         <button
           type="button"
           aria-label={`Decrease ${product.title}`}
           onClick={() => setQuantity(product.id, quantity - 1)}
         >
-          −
+          -
         </button>
         <span data-testid={`qty-${product.id}`}>{quantity}</span>
         <button
@@ -30,10 +30,11 @@ function CartItemRow({ item }: { item: CartItem }) {
       </div>
       <button
         type="button"
+        className="btn-danger"
         aria-label={`Remove ${product.title}`}
         onClick={() => removeItem(product.id)}
       >
-        Remove
+        DEL
       </button>
     </li>
   );
@@ -45,7 +46,11 @@ export function CartItemsList() {
   const clearCart = useAppStore((s) => s.clearCart);
 
   if (items.length === 0) {
-    return <p data-testid="cart-empty">Your cart is empty.</p>;
+    return (
+      <p data-testid="cart-empty" className="empty">
+        [ EMPTY ]
+      </p>
+    );
   }
 
   return (
@@ -55,9 +60,11 @@ export function CartItemsList() {
           <CartItemRow key={item.product.id} item={item} />
         ))}
       </ul>
-      <p data-testid="cart-total">Total: ${total.toFixed(2)}</p>
-      <button type="button" onClick={clearCart}>
-        Clear cart
+      <p data-testid="cart-total" className="cart-total">
+        TOTAL: ${total.toFixed(2)}
+      </p>
+      <button type="button" className="btn-danger" aria-label="Clear cart" onClick={clearCart}>
+        CLEAR
       </button>
     </div>
   );

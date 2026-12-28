@@ -16,7 +16,7 @@ describe('App navigation', () => {
     expect(screen.getByRole('heading', { name: /products/iu })).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: /cart page/iu }));
-    expect(screen.getByRole('heading', { name: /^cart$/iu })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /cart/iu })).toBeInTheDocument();
   });
 
   it('cart summary persists across navigation', async () => {

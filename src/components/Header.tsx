@@ -9,9 +9,11 @@ interface HeaderProps {
 export function Header({ onOpenCart }: HeaderProps) {
   return (
     <header className="app-header">
-      <Link to="/">Mini-shop</Link>
+      <Link to="/" className="logo">
+        &gt; MINI-SHOP
+      </Link>
       <nav>
-        <Link to="/cart">Cart page</Link>
+        <Link to="/cart">CART PAGE</Link>
       </nav>
       <ThemeToggle />
       <CartSummary onOpen={onOpenCart} />

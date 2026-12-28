@@ -11,7 +11,7 @@ export function ThemeToggle() {
       aria-label={`Switch to ${next} theme`}
       data-testid="theme-toggle"
     >
-      {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+      {theme === 'light' ? '\u263E DARK' : '\u2600 LIGHT'}
     </button>
   );
 }

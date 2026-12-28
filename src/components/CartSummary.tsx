@@ -7,15 +7,16 @@ interface CartSummaryProps {
 export function CartSummary({ onOpen }: CartSummaryProps) {
   const count = useAppStore(selectCartCount);
   const total = useAppStore(selectCartTotal);
+  const itemsLabel = `${count} item${count === 1 ? '' : 's'}`;
 
   return (
     <button
       type="button"
       className="cart-summary"
       onClick={onOpen}
-      aria-label={`Cart, ${count} items, total $${total.toFixed(2)}`}
+      aria-label={`Cart, ${itemsLabel}, total $${total.toFixed(2)}`}
     >
-      Cart: {count} item{count === 1 ? '' : 's'} — ${total.toFixed(2)}
+      [ CART: {count} | ${total.toFixed(2)} ]
     </button>
   );
 }
