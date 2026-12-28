@@ -62,3 +62,21 @@
 - **Concepts explained:** persist middleware, partialize, merge validation, hydration, localStorage rehydration.
 - **TODO:** implement persist middleware, validation guards, tests.
 - **Skills used:** /log-decision
+
+## 2026-12-28 — Feature 8: Unit tests
+
+- **Did:** Logged Feature 8 design: Vitest + RTL tests cover the store (actions, selectors, persistence, selective subscription), components (ProductList, ProductCard, CartSummary, CartItemsList, CartFlyout, Header, ThemeToggle), Context (ThemeProvider/useTheme), navigation (App). Coverage (v8): statements 89.14% (≥80), branches 82.53% (≥50), functions 92.3% (≥50), lines 94.33% (≥80). Exclusions: `src/main.tsx`, `src/vite-env.d.ts`, `**/*.config.*`, `**/*.test.{ts,tsx}`. jsdom lacks `HTMLDialogElement.show/close` — polyfill added in `vitest.setup.ts`; CartFlyout uses `hasAttribute('open')` + guard on method presence. Tests isolated: `beforeEach` clears cart, localStorage, data-theme; `matchMedia` stubbed via `vi.stubGlobal`.
+- **Options considered:** testing strategy (store actions/selectors vs through components, theme context, product API mock).
+- **Decision & justification:** Vitest + RTL unit/component tests for store and components, jsdom environment, polyfill for dialog methods; coverage thresholds met.
+- **Concepts explained:** selective subscription testing, isolation (beforeEach cleanup), matchMedia stubbing.
+- **TODO:** none.
+- **Skills used:** /log-decision
+
+## 2026-12-28 — Feature 9: End-to-end tests (Playwright)
+
+- **Did:** Logged Feature 9 design: Playwright specs in `e2e/` cover 4 key scenarios — add-to-cart, change-quantity, cart persists across navigation + reload, theme-toggle. Specs: `e2e/add-to-cart.spec.ts`, `e2e/change-quantity.spec.ts`, `e2e/cart-persistence.spec.ts`, `e2e/theme-toggle.spec.ts` (`example.spec.ts` replaced). Each test isolated: `beforeEach` via `page.addInitScript` clears localStorage; start page `/` with HashRouter. Runs against built app via webServer in `playwright.config.ts` (`pnpm build && pnpm preview`, port 4173), headless. Selectors are role-based (`getByRole`, `getByTestId`), aria-labels preserved from Feature 5.
+- **Options considered:** E2E scope/structure (journeys, isolation, network stubbing); page-object helper vs inline selectors.
+- **Decision & justification:** Playwright E2E specs covering add-to-cart, change-quantity, cart-persistence-across-navigation-and-reload, theme-toggle; isolated via addInitScript clearing localStorage; headless against built app.
+- **Concepts explained:** E2E isolation, role-based locators, webServer build+preview.
+- **TODO:** none.
+- **Skills used:** /log-decision
