@@ -84,6 +84,31 @@ pnpm build       # type-check + production build
   [below](#browser-mcp-playwright-opt-in).
 - Optional: add **MSW** yourself if you prefer it over Vitest mocks for the network layer.
 
+## Context vs Store
+
+This Mini-shop deliberately splits global state between **React Context** (theme) and **Zustand** (products + cart).
+
+### Why the theme lives in Context
+
+- The theme is **rarely changing** UI state: a user toggles it once and forgets.
+- **Context has no selective subscription** — every consumer re-renders when the provider's value changes. For infrequent updates that affect the whole app (and where a full UI re-render is expected anyway), this is acceptable.
+- A small `ThemeProvider` (`src/context/ThemeProvider.tsx`) exposes `{ theme, toggleTheme }` via `useTheme()`, syncs `data-theme` on `<html>` in a `useEffect` (the only direct DOM write allowed by the task), and persists the choice to `localStorage`.
+- Keeping theme out of the store keeps the store focused on domain state (products, cart) rather than cross-cutting UI concerns.
+
+### Why products and cart live in the store
+
+- Cart is **frequently changing** state: add / increment / decrement / remove / clear — every action updates the store.
+- **Selective subscription** is essential: `CartSummary` subscribes only to `selectCartCount` / `selectCartTotal` (numbers), `ProductList` only to `products` (array). Adding an item to the cart does **not** re-render the product list, and updating quantity does **not** re-render unrelated cart rows.
+- `useShallow` (`zustand/react/shallow`) guards derived arrays like `selectCartItems` from re-render loops, and `subscribeWithSelector` enables targeted subscriptions (`store.subscribe(selector, listener)`) — something Context cannot offer.
+- The normalized shape `cart: Record<number, CartItem>` makes per-item updates cheap: updating quantity for product #3 produces a new `cart` object while untouched items keep the same references.
+- Persistence belongs with domain state too (Feature 7): `persist` middleware / `subscribe` to `localStorage` is a natural fit for the store, not for a thin UI toggle like the theme.
+
+### Where to look
+
+- Theme: `src/context/ThemeProvider.tsx`, `src/context/theme-context.ts`, `src/components/ThemeToggle.tsx`
+- Store: `src/store/useAppStore.ts` (products + cart actions/selectors)
+- Selective subscriptions in use: `src/components/CartSummary.tsx`, `src/components/CartItemsList.tsx`, `src/components/ProductList.tsx`
+
 ## Working with your AI assistant
 
 Whichever assistant you use follows the **same** coaching rules. **[`AGENTS.md`](./AGENTS.md) is the

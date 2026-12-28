@@ -44,3 +44,12 @@
 - **Concepts explained:** Context re-render behavior vs store selective subscriptions; theme persistence chain (localStorage → prefers-color-scheme → light); single allowed DOM access (document.documentElement.dataset.theme in useEffect).
 - **TODO:** implement ThemeProvider, useTheme, ThemeToggle, Header integration, CSS theme variables; readme rationale for Feature 6.
 - **Skills used:** /log-decision
+
+## 2026-12-28 — Feature 6: Context-vs-store rationale
+
+- **Did:** Logged Feature 6 decision: README.md gains a "Context vs Store" section justifying theme in React Context and products+cart in Zustand. Key argument: Context has no selective subscription — every consumer re-renders on any value change — suitable for rarely-changing global UI state (theme), poor for frequently-changing state (cart). Zustand with selectors (`selectCartCount`, `selectCartTotal`, `selectCartItems`) plus `subscribeWithSelector`/`useShallow` ensures targeted re-renders; adding an item does not re-render the product list. README links to `src/context/ThemeProvider.tsx`, `src/store/useAppStore.ts`, `src/components/CartSummary.tsx`.
+- **Options considered:** Context vs store split (decision e); both-in-store vs both-in-Context vs split.
+- **Decision & justification:** Split: theme in Context (rare change, whole-UI impact), products + cart in Zustand store (frequent change, selective subscriptions). This satisfies Feature 6 (written rationale in README.md).
+- **Concepts explained:** selective subscription, Context consumer re-render behavior, store selectors vs Context value.
+- **TODO:** write the README.md "Context vs Store" section and file links.
+- **Skills used:** /log-decision
