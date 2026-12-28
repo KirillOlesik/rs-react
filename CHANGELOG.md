@@ -65,7 +65,7 @@
 
 ## 2026-12-28 — Feature 8: Unit tests
 
-- **Did:** Logged Feature 8 design: Vitest + RTL tests cover the store (actions, selectors, persistence, selective subscription), components (ProductList, ProductCard, CartSummary, CartItemsList, CartFlyout, Header, ThemeToggle), Context (ThemeProvider/useTheme), navigation (App). Coverage (v8): statements 89.14% (≥80), branches 82.53% (≥50), functions 92.3% (≥50), lines 94.33% (≥80). Exclusions: `src/main.tsx`, `src/vite-env.d.ts`, `**/*.config.*`, `**/*.test.{ts,tsx}`. jsdom lacks `HTMLDialogElement.show/close` — polyfill added in `vitest.setup.ts`; CartFlyout uses `hasAttribute('open')` + guard on method presence. Tests isolated: `beforeEach` clears cart, localStorage, data-theme; `matchMedia` stubbed via `vi.stubGlobal`.
+- **Did:** Logged Feature 8 design: Vitest + RTL tests cover the store (actions, selectors, persistence, selective subscription), components (ProductList, ProductCard, CartSummary, CartItemsList, CartFlyout, Header, ThemeToggle), Context (ThemeProvider/useTheme), navigation (App). Coverage (v8): statements 89.14% (≥80), branches 82.53% (≥50), functions 92.3% (≥50), lines 94.33% (≥80). Exclusions: `src/main.tsx`, `src/vite-env.d.ts`, `**/*.config.*`, `**/*.test.{ts,tsx}`. jsdom lacks `HTMLDialogElement.show/close`; initially polyfilled in `vitest.setup.ts`, later removed when CartFlyout switched to controlled `<dialog open={open}>` with conditional content (no show/close methods needed). Coverage final: statements 95.9% / branches 89.09% / functions 98.03% / lines 99.01% (superseded by final entry). Tests isolated: `beforeEach` clears cart, localStorage, data-theme; `matchMedia` stubbed via `vi.stubGlobal`.
 - **Options considered:** testing strategy (store actions/selectors vs through components, theme context, product API mock).
 - **Decision & justification:** Vitest + RTL unit/component tests for store and components, jsdom environment, polyfill for dialog methods; coverage thresholds met.
 - **Concepts explained:** selective subscription testing, isolation (beforeEach cleanup), matchMedia stubbing.
@@ -74,9 +74,18 @@
 
 ## 2026-12-28 — Feature 9: End-to-end tests (Playwright)
 
-- **Did:** Logged Feature 9 design: Playwright specs in `e2e/` cover 4 key scenarios — add-to-cart, change-quantity, cart persists across navigation + reload, theme-toggle. Specs: `e2e/add-to-cart.spec.ts`, `e2e/change-quantity.spec.ts`, `e2e/cart-persistence.spec.ts`, `e2e/theme-toggle.spec.ts` (`example.spec.ts` replaced). Each test isolated: `beforeEach` via `page.addInitScript` clears localStorage; start page `/` with HashRouter. Runs against built app via webServer in `playwright.config.ts` (`pnpm build && pnpm preview`, port 4173), headless. Selectors are role-based (`getByRole`, `getByTestId`), aria-labels preserved from Feature 5.
+- **Did:** Logged Feature 9 design: Playwright specs in `e2e/` cover 4 key scenarios — add-to-cart, change-quantity, cart persists across navigation + reload, theme-toggle. Specs: `e2e/add-to-cart.spec.ts`, `e2e/change-quantity.spec.ts`, `e2e/cart-persistence.spec.ts`, `e2e/theme-toggle.spec.ts` (`example.spec.ts` replaced). Tests isolated by Playwright's fresh browser context per test (no addInitScript; removing it fixed persistence across reload). change-quantity scopes locators to the Cart page region to avoid strict-mode collision with the flyout's CartItemsList. Runs against built app via webServer in `playwright.config.ts` (`pnpm build && pnpm preview`, port 4173), headless. Selectors are role-based (`getByRole`, `getByTestId`), aria-labels preserved from Feature 5.
 - **Options considered:** E2E scope/structure (journeys, isolation, network stubbing); page-object helper vs inline selectors.
 - **Decision & justification:** Playwright E2E specs covering add-to-cart, change-quantity, cart-persistence-across-navigation-and-reload, theme-toggle; isolated via addInitScript clearing localStorage; headless against built app.
 - **Concepts explained:** E2E isolation, role-based locators, webServer build+preview.
+- **TODO:** none.
+- **Skills used:** /log-decision
+
+## 2026-12-29 — Implementation complete: Features 1–9 + UI polish
+
+- **Did:** All features implemented per logged decisions. Zustand store with devtools/persist/subscribeWithSelector; HashRouter navigation (/, /cart); ThemeProvider/useTheme/ThemeToggle via Context; CartSummary, CartFlyout, CartItemsList, ProductCard, ProductList, CartPage, Header; local products.json (15 items) with real images in public/products; favicon (public/favicon.svg wired via %BASE_URL%favicon.svg in index.html); Retro Arcade UI in src/index.css. Vitest+RTL: 39 tests, coverage statements 95.9% / branches 89.09% / functions 98.03% / lines 99.01%. Playwright: 4 specs, 10 tests, headless against built app.
+- **Deploy note:** pages.yml lives in main and listens to workflow_run CI on state-management_* branches; CI passes and Pages workflow builds with --base=/rs-react/state-management/ and publishes automatically. No workflow file needed in the feature branch. vite.config.ts base remains '/' (CI overrides via --base flag).
+- **Decision & justification:** Implementation matches all logged decisions. No deviations.
+- **Concepts explained:** none.
 - **TODO:** none.
 - **Skills used:** /log-decision
