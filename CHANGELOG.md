@@ -53,3 +53,12 @@
 - **Concepts explained:** selective subscription, Context consumer re-render behavior, store selectors vs Context value.
 - **TODO:** write the README.md "Context vs Store" section and file links.
 - **Skills used:** /log-decision
+
+## 2026-12-28 — Feature 7: Cart persistence
+
+- **Did:** Logged Feature 7 design: added `persist` middleware from `zustand/middleware` to `useAppStore` (order: `devtools(persist(subscribeWithSelector(...)))`). localStorage key: `'minishop-cart'`. `partialize`: only `cart` persisted (products are static from json; actions not serialized). `merge`: validation via `isCartItem`/`isValidCart` type guards; on invalid form returns current state (cart stays empty), app doesn't crash. Malformed JSON handled by persist (JSON.parse errors → hydration skipped, default state). Theme stays in its own `'theme'` key (Feature 5), no overlap. Tests: cart written to localStorage on change; hydration from localStorage (rehydrate); malformed JSON → empty cart; invalid form → empty cart; empty storage → empty cart.
+- **Options considered:** persist middleware vs custom hook syncing to localStorage.
+- **Decision & justification:** Zustand `persist` middleware — sync logic lives in store layer, rehydration on load, testable; chosen over custom hook.
+- **Concepts explained:** persist middleware, partialize, merge validation, hydration, localStorage rehydration.
+- **TODO:** implement persist middleware, validation guards, tests.
+- **Skills used:** /log-decision
