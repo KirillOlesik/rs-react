@@ -8,6 +8,7 @@
  */
 import { useState } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeProvider';
 import { Header } from './components/Header';
 import { CartFlyout } from './components/CartFlyout';
 import { ProductList } from './components/ProductList';
@@ -17,15 +18,17 @@ export function App() {
   const [cartOpen, setCartOpen] = useState(false);
 
   return (
-    <HashRouter>
-      <Header onOpenCart={() => setCartOpen(true)} />
-      <CartFlyout open={cartOpen} onClose={() => setCartOpen(false)} />
-      <main>
-        <Routes>
-          <Route path="/" element={<ProductList />} />
-          <Route path="/cart" element={<CartPage />} />
-        </Routes>
-      </main>
-    </HashRouter>
+    <ThemeProvider>
+      <HashRouter>
+        <Header onOpenCart={() => setCartOpen(true)} />
+        <CartFlyout open={cartOpen} onClose={() => setCartOpen(false)} />
+        <main>
+          <Routes>
+            <Route path="/" element={<ProductList />} />
+            <Route path="/cart" element={<CartPage />} />
+          </Routes>
+        </main>
+      </HashRouter>
+    </ThemeProvider>
   );
 }

@@ -35,3 +35,12 @@
 - **Concepts explained:** HashRouter vs BrowserRouter, GH Pages 404 fallback, basename/base handling.
 - **TODO:** implement Header/CartSummary/CartFlyout and `/` + `/cart` routes with HashRouter; no pending decision.
 - **Skills used:** /log-decision
+
+## 2026-12-28 — Feature 5: Theme via Context API
+
+- **Did:** Logged Feature 5 design: React Context theme (ThemeProvider + useTheme) with values `'light' | 'dark'`; ThemeToggle in Header at top of app; initial theme from `localStorage` key `'theme'` → `prefers-color-scheme` → `'light'`; `useEffect` in ThemeProvider sets `document.documentElement.dataset.theme = theme` and persists to `localStorage` (the only permitted direct DOM access per TZ); `useTheme` throws when used outside `ThemeProvider`; global CSS variables for `[data-theme='light']` and `[data-theme='dark']`.
+- **Options considered:** Context vs store for theme (decision e); ThemeProvider + useTheme vs a custom hook + Zustand for theme.
+- **Decision & justification:** Theme in Context via ThemeProvider/useTheme — Context has no selective subscription (every consumer re-renders on any value change), theme changes rarely and affects the whole UI so Context fits; cart changes frequently and needs selective subscription (selectCartCount/selectCartTotal/selectCartItems) so it stays in Zustand with selectors. This rationale feeds Feature 6 README entry.
+- **Concepts explained:** Context re-render behavior vs store selective subscriptions; theme persistence chain (localStorage → prefers-color-scheme → light); single allowed DOM access (document.documentElement.dataset.theme in useEffect).
+- **TODO:** implement ThemeProvider, useTheme, ThemeToggle, Header integration, CSS theme variables; readme rationale for Feature 6.
+- **Skills used:** /log-decision

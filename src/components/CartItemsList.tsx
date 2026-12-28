@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { selectCartItems, selectCartTotal, useAppStore } from '../store/useAppStore';
 import type { CartItem } from '../types';
 
@@ -39,7 +40,7 @@ function CartItemRow({ item }: { item: CartItem }) {
 }
 
 export function CartItemsList() {
-  const items = useAppStore(selectCartItems);
+  const items = useAppStore(useShallow(selectCartItems));
   const total = useAppStore(selectCartTotal);
   const clearCart = useAppStore((s) => s.clearCart);
 
