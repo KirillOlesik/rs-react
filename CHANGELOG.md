@@ -26,3 +26,12 @@
 - **Concepts explained:** selective subscription, Context re-render behavior, derived vs stored state.
 - **TODO:** implement store slice, products.json, routing setup (Feature 4), theme context (Feature 5), rationale in README (Feature 6).
 - **Skills used:** /log-decision
+
+## 2026-12-28 — Feature 4: Cart summary/flyout (navigation correction c')
+
+- **Did:** Logged Feature 4 work and a correction to decision c): sticky Header with CartSummary (selectCartCount, selectCartTotal) shown on all routes; CartFlyout (via header) with item list (selectCartItems), quantity +/- (setQuantity), remove (removeItem), clear (clearCart), and total; routes `/` (ProductList + header) and `/cart` (cart page reusing item list) via react-router-dom. Correction: chose HashRouter instead of BrowserRouter.
+- **Options considered:** HashRouter vs BrowserRouter (supersedes c')). GitHub Pages workflow copies 404.html to the site root only for the routing module; deep links to `/cart` without a server fallback would redirect to routing on state-management, breaking the route. HashRouter (`#/cart`) avoids needing a 404 fallback, works identically in preview and on GH Pages; Vite base is still injected via `--base` in CI for assets.
+- **Decision & justification:** HashRouter chosen over BrowserRouter to avoid a GitHub Pages 404-fallback requirement and keep `/cart` working in both preview and Pages.
+- **Concepts explained:** HashRouter vs BrowserRouter, GH Pages 404 fallback, basename/base handling.
+- **TODO:** implement Header/CartSummary/CartFlyout and `/` + `/cart` routes with HashRouter; no pending decision.
+- **Skills used:** /log-decision

@@ -1,11 +1,32 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
+import { useAppStore } from './store/useAppStore';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
-describe('App', () => {
-  it('renders the starting heading', () => {
+describe('App navigation', () => {
+  beforeEach(() => {
+    useAppStore.setState({ cart: {} });
+    window.location.hash = '';
+  });
+
+  it('shows products on "/" and navigates to cart page', async () => {
+    const user = userEvent.setup();
     render(<App />);
-    expect(screen.getByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /products/iu })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: /cart page/iu }));
+    expect(screen.getByRole('heading', { name: /^cart$/iu })).toBeInTheDocument();
+  });
+
+  it('cart summary persists across navigation', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const addButtons = screen.getAllByRole('button', { name: /add to cart/iu });
+    await user.click(addButtons[0]!);
+    expect(screen.getByRole('button', { name: /1 item/iu })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: /cart page/iu }));
+    expect(screen.getByRole('button', { name: /1 item/iu })).toBeInTheDocument();
   });
 });

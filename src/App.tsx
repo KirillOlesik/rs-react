@@ -6,12 +6,26 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
+import { useState } from 'react';
+import { HashRouter, Route, Routes } from 'react-router-dom';
+import { Header } from './components/Header';
+import { CartFlyout } from './components/CartFlyout';
 import { ProductList } from './components/ProductList';
+import { CartPage } from './pages/CartPage';
+
 export function App() {
+  const [cartOpen, setCartOpen] = useState(false);
+
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <ProductList />
-    </main>
+    <HashRouter>
+      <Header onOpenCart={() => setCartOpen(true)} />
+      <CartFlyout open={cartOpen} onClose={() => setCartOpen(false)} />
+      <main>
+        <Routes>
+          <Route path="/" element={<ProductList />} />
+          <Route path="/cart" element={<CartPage />} />
+        </Routes>
+      </main>
+    </HashRouter>
   );
 }
